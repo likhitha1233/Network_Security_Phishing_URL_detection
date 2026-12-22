@@ -1,49 +1,51 @@
 import os
-import numpy as np
+from pathlib import Path
 
-PIPELINE_NAME: str = "NetworkSecurity"
-ARTIFACT_DIR: str = "Artifacts"
-FILE_NAME: str = "phisingData.csv"
-DATA_FILE_PATH = os.path.join("Network_Data", FILE_NAME)
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
-TRAIN_FILE_NAME: str = "train.csv"
-TEST_FILE_NAME: str = "test.csv"
+PIPELINE_NAME = "NetworkSecurity"
+TARGET_COLUMN = "Result"
 
-SCHEMA_FILE_PATH = os.path.join("data_schema", "schema.yaml")
+DATA_FILE_PATH = PROJECT_ROOT / "Network_Data" / "phisingData.csv"
+SCHEMA_FILE_PATH = PROJECT_ROOT / "data_schema" / "schema.yaml"
 
-SAVED_MODEL_DIR = os.path.join("saved_models")
+ARTIFACT_DIR = "Artifacts"
+FINAL_MODEL_DIR = "final_model"
 MODEL_FILE_NAME = "model.pkl"
+PREPROCESSOR_FILE_NAME = "preprocessor.joblib"
+REPORTS_DIR = "reports"
+METRICS_FILE_NAME = "metrics.json"
 
-"""Data Ingestion related constants"""
-DATA_INGESTION_DIR_NAME: str = "data_ingestion"
-DATA_INGESTION_FEATURE_STORE_DIR: str = "feature_store"
-DATA_INGESTION_INGESTED_DIR: str = "ingested"
-DATA_INGESTION_TRAIN_TEST_SPLIT_RATION: float = 0.2
+TRAIN_FILE_NAME = "train.csv"
+TEST_FILE_NAME = "test.csv"
 
-"""Data Validation related constants"""
-DATA_VALIDATION_DIR_NAME: str = "data_validation"
-DATA_VALIDATION_VALID_DIR: str = "validated"
-DATA_VALIDATION_INVALID_DIR: str = "invalid"
-DATA_VALIDATION_DRIFT_REPORT_DIR: str = "drift_report"
-DATA_VALIDATION_DRIFT_REPORT_FILE_NAME: str = "report.yaml"
+TEST_SIZE = 0.2
+SPLIT_SEED = 42
+
+"""Data ingestion constants"""
+DATA_INGESTION_DIR_NAME = "data_ingestion"
+DATA_INGESTION_FEATURE_STORE_DIR = "feature_store"
+DATA_INGESTION_INGESTED_DIR = "ingested"
+
+"""Data validation constants"""
+DATA_VALIDATION_DIR_NAME = "data_validation"
+DATA_VALIDATION_VALID_DIR = "validated"
+DATA_VALIDATION_INVALID_DIR = "invalid"
+DATA_VALIDATION_DRIFT_REPORT_DIR = "drift_report"
+DATA_VALIDATION_DRIFT_REPORT_FILE_NAME = "report.yaml"
+DRIFT_THRESHOLD = 0.05
+
+"""Data transformation constants"""
+DATA_TRANSFORMATION_DIR_NAME = "data_transformation"
+DATA_TRANSFORMATION_TRANSFORMED_DATA_DIR = "transformed"
+DATA_TRANSFORMATION_TRANSFORMED_OBJECT_DIR = "transformed_object"
 PREPROCESSING_OBJECT_FILE_NAME = "preprocessing.pkl"
-
-"""Data Transformation related constants"""
-DATA_TRANSFORMATION_DIR_NAME: str = "data_transformation"
-DATA_TRANSFORMATION_TRANSFORMED_DATA_DIR: str = "transformed"
-DATA_TRANSFORMATION_TRANSFORMED_OBJECT_DIR: str = "transformed_object"
-
-DATA_TRANSFORMATION_IMPUTER_PARAMS: dict = {
-    "missing_values": np.nan,
+DATA_TRANSFORMATION_IMPUTER_PARAMS = {
+    "missing_values": float("nan"),
     "n_neighbors": 3,
     "weights": "uniform",
 }
-DATA_TRANSFORMATION_TRAIN_FILE_PATH: str = "train.npy"
-DATA_TRANSFORMATION_TEST_FILE_PATH: str = "test.npy"
 
-"""Model Trainer related constants"""
-MODEL_TRAINER_DIR_NAME: str = "model_trainer"
-MODEL_TRAINER_TRAINED_MODEL_DIR: str = "trained_model"
-MODEL_TRAINER_TRAINED_MODEL_NAME: str = "model.pkl"
-MODEL_TRAINER_EXPECTED_SCORE: float = 0.6
-MODEL_TRAINER_OVER_FIITING_UNDER_FITTING_THRESHOLD: float = 0.05
+"""Model trainer constants"""
+MODEL_TRAINER_DIR_NAME = "model_trainer"
+MODEL_TRAINER_TRAINED_MODEL_DIR = "trained_model"
