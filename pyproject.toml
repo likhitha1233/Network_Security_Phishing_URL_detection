@@ -11,3 +11,6 @@ authors = [{ name = "likhitha1233" }]
 
 [tool.setuptools.packages.find]
 include = ["networksecurity*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
