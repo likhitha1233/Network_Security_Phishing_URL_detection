@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Generated training outputs
+logs/
+mlruns/
+Artifacts/
+final_model/
+prediction_output/
+valid_data/
+saved_models/
+*.npy
+*.pkl
+*.joblib
+
+# Local environment files
+.env
