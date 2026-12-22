@@ -1,16 +1,17 @@
 import os
-import sys
 
-from networksecurity.exception.exception import NetworkSecurityException
-from networksecurity.logging.logger import logging
-
-from networksecurity.entity.artifact_entity import DataTransformationArtifact, ModelTrainerArtifact
+from networksecurity.entity.artifact_entity import (
+    DataTransformationArtifact,
+    ModelTrainerArtifact,
+)
 from networksecurity.entity.config_entity import ModelTrainerConfig
 
 from networksecurity.utils.ml_utils.model.estimator import NetworkModel
 from networksecurity.utils.main_utils.utils import save_object, load_object
 from networksecurity.utils.main_utils.utils import load_numpy_array_data, evaluate_models
-from networksecurity.utils.ml_utils.metric.classification_metric import get_classification_score
+from networksecurity.utils.ml_utils.metric.classification_metric import (
+    get_classification_score,
+)
 
 from sklearn.linear_model import LogisticRegression
 from sklearn.tree import DecisionTreeClassifier
@@ -22,12 +23,13 @@ from sklearn.ensemble import (
 
 
 class ModelTrainer:
-    def __init__(self, model_trainer_config: ModelTrainerConfig, data_transformation_artifact: DataTransformationArtifact):
-        try:
-            self.model_trainer_config = model_trainer_config
-            self.data_transformation_artifact = data_transformation_artifact
-        except Exception as e:
-            raise NetworkSecurityException(e, sys)
+    def __init__(
+        self,
+        model_trainer_config: ModelTrainerConfig,
+        data_transformation_artifact: DataTransformationArtifact,
+    ):
+        self.model_trainer_config = model_trainer_config
+        self.data_transformation_artifact = data_transformation_artifact
 
     def track_mlflow(self, best_model, classificationmetric):
         tracking_uri = os.environ.get("MLFLOW_TRACKING_URI")
@@ -101,27 +103,23 @@ class ModelTrainer:
         save_object(self.model_trainer_config.trained_model_file_path, obj=network_model)
         save_object("final_model/model.pkl", best_model)
 
-        model_trainer_artifact = ModelTrainerArtifact(
+        return ModelTrainerArtifact(
             trained_model_file_path=self.model_trainer_config.trained_model_file_path,
             train_metric_artifact=classification_train_metric,
             test_metric_artifact=classification_test_metric,
         )
-        logging.info(f"Model trainer artifact: {model_trainer_artifact}")
-        return model_trainer_artifact
 
     def initiate_model_trainer(self) -> ModelTrainerArtifact:
-        try:
-            train_file_path = self.data_transformation_artifact.transformed_train_file_path
-            test_file_path = self.data_transformation_artifact.transformed_test_file_path
-            train_arr = load_numpy_array_data(train_file_path)
-            test_arr = load_numpy_array_data(test_file_path)
-            x_train, y_train, x_test, y_test = (
-                train_arr[:, :-1],
-                train_arr[:, -1],
-                test_arr[:, :-1],
-                test_arr[:, -1],
-            )
-            model_trainer_artifact = self.train_model(x_train, y_train, x_test, y_test)
-            return model_trainer_artifact
-        except Exception as e:
-            raise NetworkSecurityException(e, sys)
+        train_arr = load_numpy_array_data(
+            self.data_transformation_artifact.transformed_train_file_path
+        )
+        test_arr = load_numpy_array_data(
+            self.data_transformation_artifact.transformed_test_file_path
+        )
+        x_train, y_train, x_test, y_test = (
+            train_arr[:, :-1],
+            train_arr[:, -1],
+            test_arr[:, :-1],
+            test_arr[:, -1],
+        )
+        return self.train_model(x_train, y_train, x_test, y_test)
