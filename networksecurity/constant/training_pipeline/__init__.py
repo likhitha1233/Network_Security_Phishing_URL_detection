@@ -1,4 +1,3 @@
-import os
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -11,7 +10,7 @@ SCHEMA_FILE_PATH = PROJECT_ROOT / "data_schema" / "schema.yaml"
 
 ARTIFACT_DIR = "Artifacts"
 FINAL_MODEL_DIR = "final_model"
-MODEL_FILE_NAME = "model.pkl"
+MODEL_FILE_NAME = "model.joblib"
 PREPROCESSOR_FILE_NAME = "preprocessor.joblib"
 REPORTS_DIR = "reports"
 METRICS_FILE_NAME = "metrics.json"
@@ -30,7 +29,6 @@ DATA_INGESTION_INGESTED_DIR = "ingested"
 """Data validation constants"""
 DATA_VALIDATION_DIR_NAME = "data_validation"
 DATA_VALIDATION_VALID_DIR = "validated"
-DATA_VALIDATION_INVALID_DIR = "invalid"
 DATA_VALIDATION_DRIFT_REPORT_DIR = "drift_report"
 DATA_VALIDATION_DRIFT_REPORT_FILE_NAME = "report.yaml"
 DRIFT_THRESHOLD = 0.05
@@ -39,7 +37,7 @@ DRIFT_THRESHOLD = 0.05
 DATA_TRANSFORMATION_DIR_NAME = "data_transformation"
 DATA_TRANSFORMATION_TRANSFORMED_DATA_DIR = "transformed"
 DATA_TRANSFORMATION_TRANSFORMED_OBJECT_DIR = "transformed_object"
-PREPROCESSING_OBJECT_FILE_NAME = "preprocessing.pkl"
+PREPROCESSING_OBJECT_FILE_NAME = "preprocessing.joblib"
 DATA_TRANSFORMATION_IMPUTER_PARAMS = {
     "missing_values": float("nan"),
     "n_neighbors": 3,
@@ -49,3 +47,6 @@ DATA_TRANSFORMATION_IMPUTER_PARAMS = {
 """Model trainer constants"""
 MODEL_TRAINER_DIR_NAME = "model_trainer"
 MODEL_TRAINER_TRAINED_MODEL_DIR = "trained_model"
+CV_FOLDS = 3
+BOOTSTRAP_RESAMPLES = 1000
+BOOTSTRAP_SEED = 42
