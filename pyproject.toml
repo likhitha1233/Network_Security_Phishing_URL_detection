@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "networksecurity"
+version = "0.1.0"
+description = "Offline phishing-website classifier on 30 pre-computed features"
+requires-python = ">=3.12"
+authors = [{ name = "likhitha1233" }]
+
+[tool.setuptools.packages.find]
+include = ["networksecurity*"]
