@@ -1,0 +1,113 @@
+{
+  "seed": 42,
+  "fast_mode": false,
+  "split": "stratified 80/20 split with seed 42 in both cases; only duplicate handling differs",
+  "note": "with_duplicates reproduces the tutorial behaviour of splitting before removing exact duplicate rows; deduplicated removes exact duplicate rows before splitting. Each case selects its best model by 3-fold CV F1 on its own training split and evaluates once on its own test split.",
+  "with_duplicates": {
+    "drop_duplicates_before_split": false,
+    "rows_total": 11055,
+    "rows_after_dedup": 11055,
+    "duplicate_rows_removed": 0,
+    "train_rows": 8844,
+    "test_rows": 2211,
+    "test_rows_that_also_appear_in_train": 1448,
+    "test_rows_that_also_appear_in_train_pct": 65.49,
+    "best_model": "Random Forest",
+    "candidates_cv_f1": {
+      "Random Forest": 0.9714521132278001,
+      "Decision Tree": 0.9579839448735646,
+      "Gradient Boosting": 0.9522443296215721,
+      "Logistic Regression": 0.9340087270915064,
+      "AdaBoost": 0.9378932452616663
+    },
+    "test_metrics": {
+      "accuracy": {
+        "value": 0.9742198100407056,
+        "ci_low": 0.9674355495251018,
+        "ci_high": 0.9805517865219358,
+        "valid_resamples": 1000
+      },
+      "precision": {
+        "value": 0.9696,
+        "ci_low": 0.9598997335957344,
+        "ci_high": 0.9792498832677095,
+        "valid_resamples": 1000
+      },
+      "recall": {
+        "value": 0.9845653939886271,
+        "ci_low": 0.9775363006992633,
+        "ci_high": 0.9909242794642201,
+        "valid_resamples": 1000
+      },
+      "f1": {
+        "value": 0.9770253929866989,
+        "ci_low": 0.9709521433910477,
+        "ci_high": 0.9828356974868409,
+        "valid_resamples": 1000
+      },
+      "roc_auc": {
+        "value": 0.9976993153069514,
+        "ci_low": 0.9966599499671792,
+        "ci_high": 0.998577824218434,
+        "valid_resamples": 1000
+      }
+    }
+  },
+  "deduplicated": {
+    "drop_duplicates_before_split": true,
+    "rows_total": 11055,
+    "rows_after_dedup": 5849,
+    "duplicate_rows_removed": 5206,
+    "train_rows": 4679,
+    "test_rows": 1170,
+    "test_rows_that_also_appear_in_train": 0,
+    "test_rows_that_also_appear_in_train_pct": 0.0,
+    "best_model": "Gradient Boosting",
+    "candidates_cv_f1": {
+      "Random Forest": 0.938933326462637,
+      "Decision Tree": 0.913215998143584,
+      "Gradient Boosting": 0.9408515615220097,
+      "Logistic Regression": 0.9206493124123915,
+      "AdaBoost": 0.9311245912910451
+    },
+    "test_metrics": {
+      "accuracy": {
+        "value": 0.9461538461538461,
+        "ci_low": 0.9333119658119658,
+        "ci_high": 0.958974358974359,
+        "valid_resamples": 1000
+      },
+      "precision": {
+        "value": 0.9373913043478261,
+        "ci_low": 0.9165181033176791,
+        "ci_high": 0.9559859154929577,
+        "valid_resamples": 1000
+      },
+      "recall": {
+        "value": 0.9522968197879859,
+        "ci_low": 0.9332073192694393,
+        "ci_high": 0.9693724232707284,
+        "valid_resamples": 1000
+      },
+      "f1": {
+        "value": 0.9447852760736196,
+        "ci_low": 0.9302711200759374,
+        "ci_high": 0.9578225881047081,
+        "valid_resamples": 1000
+      },
+      "roc_auc": {
+        "value": 0.9887542999555379,
+        "ci_low": 0.9843843023263142,
+        "ci_high": 0.9923797997075394,
+        "valid_resamples": 1000
+      }
+    }
+  },
+  "difference_with_minus_dedup": {
+    "accuracy": 0.028065963886859446,
+    "precision": 0.03220869565217388,
+    "recall": 0.03226857420064122,
+    "f1": 0.032240116913079264,
+    "roc_auc": 0.008945015351413566
+  }
+}
